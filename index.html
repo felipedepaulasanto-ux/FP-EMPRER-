@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FP Empresa | Vendas Online</title>
+    <style>
+        /* Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: #1e293b;
+            color: #fff;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Seção Principal (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #fff;
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .btn-principal {
+            background-color: #38bdf8;
+            color: #1e293b;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: #0ea5e9;
+        }
+
+        /* Seção de Produtos / Vendas */
+        .produtos-container {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .produtos-container h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: #1e293b;
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .produto-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .produto-img {
+            background-color: #e2e8f0;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .produto-info {
+            padding: 1.5rem;
+        }
+
+        .produto-info h3 {
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .produto-info p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .preco {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #059669;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .btn-comprar {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #1e293b;
+            color: #fff;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: #38bdf8;
+            color: #1e293b;
+        }
+
+        /* Seção de Contato */
+        .contato {
+            background-color: #fff;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .contato-form {
+            max-width: 500px;
+            margin: 2rem auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contato-form input, .contato-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">FP EMPRESA</div>
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#produtos">Produtos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Sua Loja Online de Confiança</h1>
+        <p>Encontre os melhores produtos com entrega rápida e a qualidade que você merece.</p>
+        <a href="#produtos" class="btn-principal">Ver Produtos</a>
+    </section>
+
+    <section id="produtos" class="produtos-container">
+        <h2>Nossos Produtos</h2>
+        
+        <div class="grid-produtos">
+            
+            <div class="produto-card">
+                <div class="produto-img">[ Imagem do Produto 1 ]</div>
+                <div class="produto-info">
+                    <h3>Produto Premium Alfa</h3>
+                    <p>Descrição rápida do seu produto funcional. Alta durabilidade e excelente desempenho para o seu dia a dia.</p>
+                    <span class="preco">R$ 149,90</span>
+                    <button class="btn-comprar" onclick="comprarProduto('Produto Premium Alfa')">Comprar Agora</button>
+                </div>
+            </div>
+
+            <div class="produto-card">
+                <div class="produto-img">[ Imagem do Produto 2 ]</div>
+                <div class="produto-info">
+                    <h3>Produto Premium Beta</h3>
+                    <p>Descrição rápida do seu produto funcional. Alta durabilidade e excelente desempenho para o seu dia a dia.</p>
+                    <span class="preco">R$ 299,90</span>
+                    <button class="btn-comprar" onclick="comprarProduto('Produto Premium Beta')">Comprar Agora</button>
+                </div>
+            </div>
+
+            <div class="produto-card">
+                <div class="produto-img">[ Imagem do Produto 3 ]</div>
+                <div class="produto-info">
+                    <h3>Produto Premium Gama</h3>
+                    <p>Descrição rápida do seu produto funcional. Alta durabilidade e excelente desempenho para o seu dia a dia.</p>
+                    <span class="preco">R$ 89,90</span>
+                    <button class="btn-comprar" onclick="comprarProduto('Produto Premium Gama')">Comprar Agora</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="contato">
+        <h2>Fale Conosco</h2>
+        <p>Tem alguma dúvida? Envie uma mensagem para a nossa equipe.</p>
+        
+        <form class="contato-form" onsubmit="enviarMensagem(event)">
+            <input type="text" id="nome" placeholder="Seu Nome" required>
+            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <textarea id="mensagem" rows="5" placeholder="Sua Mensagem" required></textarea>
+            <button type="submit" class="btn-principal">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FP Empresa. Todos os direitos reservados. Feito para você.</p>
+    </footer>
+
+    <script>
+        function comprarProduto(nomeProduto) {
+            alert("Obrigado pelo interesse! Você adicionou o '" + nomeProduto + "' ao carrinho. (Simulação de Venda)");
+        }
+
+        function enviarMensagem(event) {
+            event.preventDefault(); // Impede a página de recarregar
+            const nome = document.getElementById('nome').value;
+            alert("Olá " + nome + ", sua mensagem foi enviada com sucesso para a FP Empresa!");
+            document.querySelector('.contato-form').reset(); // Limpa o formulário
+        }
+    </script>
+
+</body>
+</html>
+
